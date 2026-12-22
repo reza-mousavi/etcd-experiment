@@ -2,7 +2,6 @@
 ARG ALPINE_VER=3.19
 ARG BUSYBOX_VER=1.36
 ARG ETCD_VER=v3.7.3
-ARG ETCDCTL_API=3
 
 # Stage 1: Download and extract etcd binaries
 FROM alpine:${ALPINE_VER} AS builder
@@ -23,9 +22,6 @@ RUN mkdir -p /tmp/etcd-download-test && \
 
 # Stage 2: Final lightweight image using Busybox
 FROM busybox:${BUSYBOX_VER}
-
-ARG ETCDCTL_API
-ENV ETCDCTL_API=${ETCDCTL_API}
 
 COPY --from=builder /tmp/etcd-download-test/etcd* /usr/local/bin/
 

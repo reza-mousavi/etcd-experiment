@@ -6,7 +6,6 @@ It packages the official `etcd`, `etcdctl`, and `etcdutl` binaries into a minima
 
 * **Multi-stage build:** Uses Alpine for downloading and unpacking release binaries, resulting in a minimal final Busybox image.
 * **Configurable ARGs:** Easily customize versions, base images, and download URLs at build time.
-* **Pre-configured Environment:** Automatically sets `ETCDCTL_API=3` for v3 client operations.
 
 ### Build and Push the Utility Image
 
@@ -39,7 +38,6 @@ docker build \
   --build-arg ALPINE_VER=3.19 \
   --build-arg BUSYBOX_VER=1.36 \
   --build-arg ETCD_VER=v3.7.3 \
-  --build-arg ETCDCTL_API=3 \
   -t rezamda/busybox-etcd:1.36-v3.7.3 .
 ```
 

@@ -20,7 +20,9 @@ To implement Mutual TLS (mTLS), three primary sets of files are required:
 ## Certificate Generation
 
 ### Prerequisites
+
 Ensure OpenSSL is installed on your local machine:
+
 ```bash
 openssl version
 ```
