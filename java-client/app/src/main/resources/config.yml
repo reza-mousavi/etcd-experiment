@@ -1,0 +1,15 @@
+endpoints:
+  - http://127.0.0.1:2379
+  - http://127.0.0.1:12379
+  - http://127.0.0.1:22379
+
+clientSettings:
+  connectTimeoutMs: 1000
+  retryDelayMs: 200
+  retryMaxDurationMs: 3000
+  keepaliveTimeSeconds: 5
+  keepaliveTimeoutSeconds: 2
+
+consistencySettings:
+  burstWrites: 100
+  serializableReads: true

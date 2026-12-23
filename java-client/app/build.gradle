@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.1'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1'
+    implementation 'io.etcd:jetcd-core:0.8.8'
+
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+    testCompileOnly 'org.projectlombok:lombok:1.18.48'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.48'
+
+    runtimeOnly 'ch.qos.logback:logback-classic:1.6.10' // requires Java 11+
+}
+
+tasks.withType(JavaExec).configureEach {
+    if (System.getProperty('args') != null) {
+        args System.getProperty('args').split(',')
+    }
+}
+
+def runScenario = { String taskName, String fqcn, String desc ->
+    tasks.register(taskName, JavaExec) {
+        group = 'verification'
+        description = desc
+        classpath = sourceSets.main.runtimeClasspath
+        mainClass = fqcn
+    }
+}
+
+runScenario('runCrud', 'com.example.etcdlab.HealthAndCrudScenario', 'Run CRUD scenario')
+runScenario('runMvcc', 'com.example.etcdlab.MvccWatchLeaseScenario', 'Run MVCC, watch, and lease scenario')
+runScenario('runFailover', 'com.example.etcdlab.TransactionAndFailoverScenario', 'Run transaction and failover scenario')
+runScenario('runConsistency', 'com.example.etcdlab.EventualConsistencyScenario', 'Run eventual consistency scenario')
+runScenario('runCleanup', 'com.example.etcdlab.BackupAndCleanupScenario', 'Run cleanup scenario')
+
+tasks.named('run', JavaExec) {
+    if (project.hasProperty('mainClass')) {
+        mainClass.set(project.property('mainClass').toString())
+    }
+}

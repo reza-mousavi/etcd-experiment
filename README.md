@@ -2,8 +2,6 @@
 
 Kubernetes relies heavily on etcd as a synchronization point for all of its operations. It is crucial to understand how Kubernetes utilizes etcd for its workloads. The aim behind this repo is to experiment with etcd to ensure a clear understanding of what it is and how it works.
 
----
-
 ## Repository Structure
 
 ```text
@@ -18,8 +16,6 @@ etcd-experiment/
     ├── cluster/       # An etcd cluster
     └── standalone/    # Standalone etcd node
 ```
-
----
 
 ## Running ETCD
 
@@ -49,16 +45,21 @@ Having Kubernetes cluster created and ready, you can run multiple pods on your k
 
 [Running ETCD on K8S](./k8s/README.md)
 
----
-
 ## Connecting to ETCD
 
 There are multiple ways to get access to the utility, including using binaries provided by etcd.io. **etcdctl**, which is very powerful, is used in the context of this repo.
 
-Running the utility on docker comes with constraints since the official image is very limited. Some also would prefer not to pollute underlying OS with extra binaries. To overcome this limitations, I have created a Docker image from **busybox** base image, busybox-etcd folder, creating a container equipped with etcd utilities. It packages the official `etcd`, `etcdctl`, and `etcdutl` binaries into a minimal footprint container for Kubernetes cluster administration, benchmarking, and troubleshooting.
+### ETCD binaries on Busybox
+
+Running the utility on docker comes with constraints since the official image is very limited. Some also would prefer not to pollute underlying OS with extra binaries. To overcome this limitation, I have created a Docker image from **busybox** base image, busybox-etcd folder, creating a container equipped with etcd utilities. It packages the official `etcd`, `etcdctl`, and `etcdutl` binaries into a minimal footprint container for Kubernetes cluster administration, benchmarking, and troubleshooting.
 
 [Busybox ETCD README](./busybox-etcd/README.md)
----
+
+### ETCD client on Java
+
+A Gradle-based Java client built with **jetcd** and **SLF4J/Logback**, configured via `config.yml` (`endpoints`, timeouts, retry/keepalive settings, and consistency options). It includes standalone scenario runners (`Scenario01Health` through `Scenario07Maintenance`) for cluster health, CRUD, MVCC/watch/leases, transactions, linearizable vs. serializable reads, cleanup, and maintenance status checks.
+
+[Busybox ETCD README](./java-client/README.md)
 
 ## TLS Configuration
 
@@ -78,3 +79,4 @@ TLS folder contains step-by-step instructions and references for generating, ver
 | **etcd**          | https://etcd.io/                         |
 | **etcd releases** | https://github.com/etcd-io/etcd/releases |
 | **multipass**     | https://github.com/canonical/multipass   |
+| **jetcd**         | https://github.com/etcd-io/jetcd         |
