@@ -2,7 +2,7 @@
 
 There is official documentation on how to run ETCD on kubernetes cluster. This repo aims understand how kubernetes building blocks could be utilized ot create and ETCD cluster. Hence it is not meant as another way to run ETCD.
 
-There are two sets of resources created to run etcd either standalone or as a cluster. However both of them are written based on the assumption that there is already an existing namespace 'ds'.
+There are two sets of resources created to run etcd either standalone or as a cluster. However, both of them are written based on the assumption that there is already an existing namespace 'ds'.
 
 Create the dedicated `ds` namespace (`ns.yml`) for your etcd deployment and client pods:
 
@@ -35,23 +35,6 @@ kubectl logs -n ds etcd3 --tail=50
 kubectl logs -n ds -l cluster=etcd --tail=50
 ```
 
----
-
-## ETCD on BusyBox
-
-To connect to etcd, you can either use a program written in any programming language or try the utilities provided by etcd itself. 
-
-**etcdctl**, which is very powerful, is used in the context of this repo. 
-
-There are multiple ways to get access to the utility, including using binaries provided by etcd.io. 
-
-Running the utility on a Kubernetes platform, however, comes with challenges since Kubernetes only understands containers.
-
-To overcome this limitation, a Docker image is created from **busybox** base image, busybox-etcd folder, creating a container equipped with etcd utilities. 
-
-It packages the official `etcd`, `etcdctl`, and `etcdutl` binaries into a minimal footprint container for Kubernetes cluster administration, benchmarking, and troubleshooting.
-
-[Busybox ETCD README](./busybox-etcd/README.md)
 ---
 
 
@@ -124,8 +107,7 @@ etcdctl --endpoints=$ENDPOINTS get /cluster/--prefix
 
 ## More Info
 
-| Technology | Version / Tag | Purpose in Project |
-| :--- | :--- | :--- |
-| **etcd / etcdctl / etcdutl** | `v3.7.3` | Distributed key-value store binaries packaged into the client image for administrative, health, and cluster operations. |
-| **Docker** | Latest | Containerization platform used to perform multi-stage builds, tag images, and manage local registries. |
-| **Kubernetes (`kubectl`)** | Latest | Orchestration platform used to deploy namespaces, standalone pods, and 3-node stateful cluster architectures. |
+| Technology                 | Version / Tag | Purpose in Project                                                                                                      |
+|:---------------------------|:--------------|:------------------------------------------------------------------------------------------------------------------------|
+| **etcd**                   | `v3.7.3`      | Distributed key-value store binaries packaged into the client image for administrative, health, and cluster operations. |
+| **Kubernetes (`kubectl`)** | Latest        | Orchestration platform used to deploy namespaces, standalone pods, and 3-node stateful cluster architectures.           |

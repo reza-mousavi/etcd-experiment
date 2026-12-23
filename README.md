@@ -1,10 +1,6 @@
 # ETCD Experiment
 
-Kubernetes relies heavily on etcd as a synchronization point for all of its operations. 
-
-It is crucial to understand how Kubernetes utilizes etcd for its workloads. 
-
-The aim behind this repo is to experiment with etcd to ensure a clear understanding of what it is and how it works.
+Kubernetes relies heavily on etcd as a synchronization point for all of its operations. It is crucial to understand how Kubernetes utilizes etcd for its workloads. The aim behind this repo is to experiment with etcd to ensure a clear understanding of what it is and how it works.
 
 ---
 
@@ -14,18 +10,14 @@ The aim behind this repo is to experiment with etcd to ensure a clear understand
 etcd-experiment/
 ├── busybox-etcd/      # Docker images for connecting to cluster
 ├── docker/            # Cluster based on Docker compose
-├── scenarios/         # TLS guide
+├── scenarios/         # Testing Scenarios
 ├── tls/               # TLS guide
-├── vm/                # Cluster running on VM
+├── vm/                # Cluster running on bare VMs
 └── k8s/
     ├── ns.yml         # Creating namespace
     ├── cluster/       # An etcd cluster
     └── standalone/    # Standalone etcd node
 ```
-
-Kubernetes resources are placed under the `k8s` folder within the repo to create and run etcd and a namespace called **ds**. 
-
-There are two sets of resources created to run etcd either standalone or as a cluster.
 
 ---
 
@@ -39,16 +31,23 @@ You can run ETCD on many different ways. In this repo, I practiced running it us
 
 ### Running on VMs
 
-Having docker installed, you can run multiple using docker compose. 
+Having docker installed, you can run multiple instances using docker compose. In the sample I run three instances. 
 
-```bash
-cd docker
-docker-compose up -d
-```
+For more information you can have a look at the following mark-down:
+
+[Running ETCD on VMs](./docker/README.md)
 
 ### Running on VMs
 
-Having multipass, you can run multiple instances locally. After having different instances you just need to form a cluster using etcd command line arguments.
+Having **multipass** installed, you can run multiple VMs locally. After having different instances you just need to form a cluster using etcd command line arguments. For more information you can have a look at the following mark-down:
+
+[Running ETCD on VMs](./vm/README.md)
+
+### Running on Kubernetes
+
+Having Kubernetes cluster created and ready, you can run multiple pods on your kubernetes Cluster. There is official way to install ETCD cluster on kubernetes using StatefulSets. However, I run them using regular pod concepts for experimentation with Kubernetes building blocks. For more information you can have a look at the following mark-down:
+
+[Running ETCD on K8S](./k8s/README.md)
 
 ---
 
@@ -74,6 +73,8 @@ TLS folder contains step-by-step instructions and references for generating, ver
 
 ## More Info
 
-| Technology | Version / Tag | Purpose in Project |
-| :--- | :--- | :--- |
-| **etcd / etcdctl / etcdutl** | `v3.7.3` | Distributed key-value store binaries packaged into the client image for administrative, health, and cluster operations. |
+| Technology        | Link                                     |
+|:------------------|:-----------------------------------------|
+| **etcd**          | https://etcd.io/                         |
+| **etcd releases** | https://github.com/etcd-io/etcd/releases |
+| **multipass**     | https://github.com/canonical/multipass   |

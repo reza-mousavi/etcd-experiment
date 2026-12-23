@@ -12,3 +12,13 @@ build/
 .idea/
 *.swp
 *.swo
+
+#Terraform
+.terraform
+
+inventory.yml
+tfstate.*
+*.tfstate.lock.info
+*.lock.hcl
+*.tfstate
+*.tfstate.backup

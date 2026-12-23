@@ -1,0 +1,45 @@
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: sudo
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJq3fJi+floTb6eyzIYpbbRPd1tozgaUZs2WPKbmiksB ubuntu
+package_update: true
+package_upgrade: true
+packages:
+  - git
+  - curl
+  - build-essential
+  - nmap
+  - tar
+
+write_files:
+  - path: /usr/local/bin/init-etcd.sh
+    permissions: "0755"
+    content: |
+      #!/usr/bin/env bash
+
+      ETCD_VER=v3.7.3
+      
+      DOWNLOAD_URL=https://storage.googleapis.com/etcd
+      
+      rm -f /tmp/etcd-${ETCD_VER}-linux-amd64.tar.gz
+      rm -rf /tmp/etcd-download-test && mkdir -p /tmp/etcd-download-test
+      
+      curl -L ${DOWNLOAD_URL}/${ETCD_VER}/etcd-${ETCD_VER}-linux-amd64.tar.gz -o /tmp/etcd-${ETCD_VER}-linux-amd64.tar.gz
+      tar xzvf /tmp/etcd-${ETCD_VER}-linux-amd64.tar.gz -C /tmp/etcd-download-test --strip-components=1 --no-same-owner
+      rm -f /tmp/etcd-${ETCD_VER}-linux-amd64.tar.gz
+      
+      chmod +x /tmp/etcd-download-test/* 
+      mv /tmp/etcd-download-test/* /usr/local/bin/
+      
+      echo "testing downloaded artifacts..."
+      /usr/local/bin/etcd --version
+      /usr/local/bin/etcdctl version
+      /usr/local/bin/etcdutl version
+      
+runcmd:
+  - [ "/usr/local/bin/init-etcd.sh" ]
+
