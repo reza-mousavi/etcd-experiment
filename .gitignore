@@ -7,6 +7,7 @@ build/
 .gradle/
 
 *.log
+*.log.gz
 
 # IDE and OS specific files
 .DS_Store
@@ -24,3 +25,7 @@ tfstate.*
 *.lock.hcl
 *.tfstate
 *.tfstate.backup
+
+
+runtime/
+snapshots

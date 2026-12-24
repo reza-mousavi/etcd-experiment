@@ -18,7 +18,9 @@ services:
       - "2379:2379"
       - "2380:2380"
     volumes:
-      - etcd1-data:/etcd-data
+      - ./runtime/etcd1-data/etcd-data:/etcd-data
+      - ./runtime/etcd1-data/tmp:/tmp
+      - ./snapshots/:/snapshots:ro
     networks:
       - etcd-net
     restart: unless-stopped
@@ -47,7 +49,9 @@ services:
       - "12379:2379"
       - "12380:2380"
     volumes:
-      - etcd2-data:/etcd-data
+      - ./runtime/etcd2-data/etcd-data:/etcd-data
+      - ./runtime/etcd2-data/tmp:/tmp
+      - ./snapshots/:/snapshots:ro
     networks:
       - etcd-net
     restart: unless-stopped
@@ -76,7 +80,9 @@ services:
       - "22379:2379"
       - "22380:2380"
     volumes:
-      - etcd3-data:/etcd-data
+      - ./runtime/etcd3-data/etcd-data:/etcd-data
+      - ./runtime/etcd3-data/tmp:/tmp
+      - ./snapshots/:/snapshots:ro
     networks:
       - etcd-net
     restart: unless-stopped
@@ -85,11 +91,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-
-volumes:
-  etcd1-data:
-  etcd2-data:
-  etcd3-data:
 
 networks:
   etcd-net:

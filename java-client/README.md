@@ -40,7 +40,8 @@ Each scenario has its own `main` method under `com.rezamda.etcd.client`:
 ./gradlew run -PmainClass=com.rezamda.etcd.client.Scenario04Transaction
 ./gradlew run -PmainClass=com.rezamda.etcd.client.Scenario05EventualConsistency
 ./gradlew run -PmainClass=com.rezamda.etcd.client.Scenario06Backup
-./gradlew run -PmainClass=com.rezamda.etcd.client.Scenario07Maintenance
+./gradlew run -PmainClass=com.rezamda.etcd.client.Scenario07TakeSnapshot
+./gradlew run -PmainClass=com.rezamda.etcd.client.Scenario08Loop
 ```
 
 ## Scenarios
